@@ -20,3 +20,27 @@ function toggle()
     n.innerHTML = users[ci].n;
     g.innerHTML = users[ci].g;
 }
+
+
+function random()
+{
+    fetch("https://randomuser.me/api").then(
+        function(res){
+            return res.json();
+        }
+    ).then(function(data){
+
+        var i = document.getElementById("i1");
+        var n = document.getElementById("n1");
+        var g = document.getElementById("g1");    
+        i.src = data.results[0].picture.large;
+        n.innerHTML = data.results[0].name.first +" "+data.results[0].name.last;
+        g.innerHTML = data.results[0].gender;  
+
+    }).catch({
+        function(err){
+            console.log(err);
+        }
+    })
+
+}
