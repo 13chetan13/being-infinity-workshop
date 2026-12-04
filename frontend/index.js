@@ -44,3 +44,27 @@ function random()
     })
 
 }
+
+
+function myrandom()
+{
+    fetch("/api/users/randomuser").then(
+        function(res){
+            return res.json();
+        }
+    ).then(function(data){
+
+        var i = document.getElementById("i1");
+        var n = document.getElementById("n1");
+        var g = document.getElementById("g1");    
+        i.src = data.image;
+        n.innerHTML = data.name;
+        g.innerHTML = data.gender;  
+
+    }).catch(
+        function(err){
+            console.log(err);
+        }
+    )
+
+}
